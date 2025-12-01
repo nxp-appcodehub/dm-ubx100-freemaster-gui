@@ -1,0 +1,108 @@
+/*
+ *  Copyright 2024-2025 NXP
+ *
+ *  NXP Proprietary. This software is owned or controlled by NXP and may only be
+ *  used strictly in accordance with the applicable license terms.  By expressly
+ *  accepting such terms or by downloading, installing, activating and/or
+ *  otherwise using the software, you are agreeing that you have read, and that
+ *  you agree to comply with and are bound by, such license terms.  If you do not
+ *  agree to be bound by the applicable license terms, then you may not retain,
+ *  install, activate or otherwise use the software.
+ */
+ 
+/*
+ * style.css
+ *
+ * v2.0.0
+ *
+ * Style file for the UBX100 FreeMASTER evaluation GUI application.
+ */
+
+.tab {
+	overflow: hidden;
+	border: 1px solid #ccc;
+	background-color: #f1f1f1;
+}
+
+.tab button {
+	background-color: inherit;
+	float: left;
+	border: none;
+	outline: none;
+	padding: 10px 20px;
+	transition: 0.3s;
+	font-family:Arial, sans-serif;
+	font-size: 17px;
+}
+
+.tab button:hover {
+	background-color: #ddd;
+}
+
+.tab button.active {
+	background-color: #ccc;
+}
+
+.tabcont {
+	display: none;
+	padding: 10px 10px;
+	border: 1px solid #ccc;
+	border-top: none;
+}
+
+.tmain {
+	border-collapse:collapse;border-spacing:0;
+	font-family:Arial, sans-serif;
+	font-size:14px;
+	word-break:normal;
+	overflow:hidden;
+}
+
+.tmain td {
+	padding:10px 5px;
+	border-style:solid;
+	border-width:1px;
+}
+
+.tmain th {
+	font-weight:normal;
+	padding:10px 5px;
+	border-style:solid;
+	border-width:1px;
+}
+
+.tmeta {
+	border-collapse:collapse;
+	border-spacing:0;
+	width:100%;
+	font-family:Arial, sans-serif;
+	font-size:14px;
+}
+
+.tmeta td {
+	border-top:0;
+	border-left:0;
+}
+
+.tmeta td:last-child {
+	border-right:0;
+}
+
+.tmeta tr:last-child td {
+	border-bottom:0;
+}
+
+.radio-group {
+	display:flex;
+	gap:10px;
+	margin-top:5px;
+}
+
+.infoField {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.ro {
+	background: #eee;
+}

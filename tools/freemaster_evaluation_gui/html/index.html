@@ -1,0 +1,492 @@
+<!--
+   Copyright 2024-2025 NXP
+
+   Disclaimer
+   1. The NXP Software/Source Code is provided to Licensee "AS IS" without any
+      warranties of any kind. NXP makes no warranties to Licensee and shall not
+      indemnify Licensee or hold it harmless for any reason related to the NXP
+      Software/Source Code or otherwise be liable to the NXP customer. The NXP
+      customer acknowledges and agrees that the NXP Software/Source Code is
+      provided AS-IS and accepts all risks of utilizing the NXP Software under
+      the conditions set forth according to this disclaimer.
+
+   2. NXP EXPRESSLY DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING,
+      BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS
+      FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF INTELLECTUAL PROPERTY
+      RIGHTS. NXP SHALL HAVE NO LIABILITY TO THE NXP CUSTOMER, OR ITS
+      SUBSIDIARIES, AFFILIATES, OR ANY OTHER THIRD PARTY FOR ANY DAMAGES,
+      INCLUDING WITHOUT LIMITATION, DAMAGES RESULTING OR ALLEGED TO HAVE
+      RESULTED FROM ANY DEFECT, ERROR OR OMISSION IN THE NXP SOFTWARE/SOURCE
+      CODE, THIRD PARTY APPLICATION SOFTWARE AND/OR DOCUMENTATION, OR AS A
+      RESULT OF ANY INFRINGEMENT OF ANY INTELLECTUAL PROPERTY RIGHT OF ANY
+      THIRD PARTY. IN NO EVENT SHALL NXP BE LIABLE FOR ANY INCIDENTAL,
+      INDIRECT, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES
+      (INCLUDING LOST PROFITS) SUFFERED BY NXP CUSTOMER OR ITS SUBSIDIARIES,
+      AFFILIATES, OR ANY OTHER THIRD PARTY ARISING OUT OF OR RELATED TO THE NXP
+      SOFTWARE/SOURCE CODE EVEN IF NXP HAS BEEN ADVISED OF THE POSSIBILITY OF
+      SUCH DAMAGES.
+
+   3. NXP reserves the right to make changes to the NXP Software/Sourcecode any
+      time, also without informing customer.
+
+   4. Licensee agrees to indemnify and hold harmless NXP and its affiliated
+      companies from and against any claims, suits, losses, damages,
+      liabilities, costs and expenses (including reasonable attorney's fees)
+      resulting from Licensee's and/or Licensee customer's/licensee's use of the
+      NXP Software/Source Code.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<link type="text/css" rel="stylesheet" href="vendors/waitMe/css/waitMe.css">
+		<meta http-equiv="content-type" content="text/html; charset=windows-1250">
+		<title>UBX100 FreeMASTER evaluation GUI</title>
+		<!-- FREEMASTER JS -->
+		<script type="text/javascript" src="simple-jsonrpc-js.js"></script>
+		<script type="text/javascript" src="freemaster-client.js"></script>
+		<!-- VENDORS JS -->
+		<script type="text/javascript" src="vendors/jquery/js/jquery-1.11.1.min.js"></script> <!-- api.jquery.com/ -->
+		<script src="vendors/waitMe/js/waitMe.js"></script> <!-- https://github.com/vadimsva/waitMe -->
+		<script src="vendors/chartJS/js/chart.min.js"></script> <!-- https://www.chartjs.org/docs/2.9.4/ -->
+		<script src="vendors/hammerjs/js/hammerjs.min.js"></script>	<!-- https://hammerjs.github.io/ -->
+		<script src="vendors/chartJS/plugins/zoom/js/chartjs-plugin-zoom.min.js"></script> <!-- https://www.chartjs.org/chartjs-plugin-zoom/latest/ -->
+		<script src="vendors/dataTables/js/dataTables.min.js"></script> <!-- https://datatables.net/ -->
+		<script src="vendors/bootstrap/js/bootstrap.bundle.min.js"></script> <!-- https://getbootstrap.com/ -->
+
+		<!-- VENDORS Stylesheet -->
+		<link rel="stylesheet" href="vendors/dataTables/css/dataTables.min.css"> <!-- https://datatables.net/ -->
+		<link rel="stylesheet" href="vendors/bootstrap/css/bootstrap.min.css"> <!-- https://getbootstrap.com/ -->
+		
+		<!-- Stylesheet -->
+		<link rel="stylesheet" href="css/style.css">
+		
+		<!-- Scripts -->
+		<script type="text/javascript" src="js/menu.js"></script>
+		<script type="text/javascript" src="js/validate.js"></script>
+		<script type="text/javascript" src="js/mcu.js"></script>
+		
+	</head>
+	<body id="page">
+		<div>
+			<!-- NXP LOGO -->
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198.58 71.89" width="92" height="33">
+				<g>
+					<polyline fill="#7bb1db" points="119.11 0 115.08 0 100.23 23.9 85.37 0 81.33 0 81.34 71.89 85.37 71.89 100.23 48 115.08 71.89 119.15 71.89 119.11 71.83 119.11 0"></polyline>
+					<polyline fill="#958437" points="81.33 0 59.31 0 81.31 35.95 59.31 71.89 81.34 71.89 81.33 0"></polyline>
+					<polyline fill="#739833" points="141.15 0 119.11 0 119.11 71.83 119.15 71.89 141.14 71.89 119.15 35.95 141.15 0"></polyline>
+					<path fill="#c9d200" d="M172.54,0h-31.4l-22,36,22,35.94h0V56h37.17c15.6,0,20.27-12.29,20.27-23V24.57c0-14.07-5.07-24.57-26-24.57ZM178,29c0,4.26-2,9.16-7.16,9.16H141.17V17.84H169c6.66,0,9,2.77,9,7.63V29Z"></path>
+					<polyline fill="#ffb500" points="81.31 35.95 59.31 0 59.3 0 59.3 43.44 22.03 0 0 0 0 71.89 22.05 71.89 22.04 28.45 59.31 71.89 81.31 35.95"></polyline>
+				</g>
+			</svg>
+			<br \><br \>
+		</div>
+		<div class="tab">
+			<button class="tablinks active" onclick="OpenTab(event, 'settings')">Settings</button>
+			<button class="tablinks" onclick="OpenTab(event, 'sr')">Send / Receive</button>
+			<button class="tablinks" onclick="OpenTab(event, 'rssi_per')">RSSI / PER</button>
+			<button class="tablinks" onclick="OpenTab(event, 'sniffer')">wM-Bus Sniffer</button>
+			<button class="tablinks" onclick="OpenTab(event, 'debug')">Debug</button>
+		</div>
+		<!-- Main Table with all basic contents -->
+		<div id="settings" class="tabcont" style="display: block">
+			<table class="tmain">
+				<tr>
+					<!-- Headlines -->
+					<th></th>
+					<th>Board 1</th>
+					<th>Board 2</th>
+				</tr>
+				<tr>
+					<!-- Port Selection -->
+					<td>Port</td>
+					<td>
+						<select name="port1" id="port1" style="width: 100%" onchange="ConnectBoard(0,this.value)">
+							<option value=0></option>
+						</select>
+					</td>
+					<td>
+						<select name="port2" id="port2" style="width: 100%" onchange="ConnectBoard(1,this.value)">
+							<option value=0></option>
+						</select>
+					</td>
+					<td><button onclick="Rescan()" style="width: 100%">rescan</button></td>
+				</tr>
+				<tr>
+					<!-- Mode Selection -->
+					<td>Mode</td>
+					<td>
+						<select disabled=true name="mode1" id="mode1" style="width: 100%" onchange="SetMode(0)">
+							<option value=0>wmBus Mode S Meter</option>
+							<option value=1>wmBus Mode T Meter</option>
+							<option value=2>wmBus Mode C Meter</option>
+							<option value=3>wmBus Mode S Other</option>
+							<option value=4>wmBus Mode T Other</option>
+							<option value=5>wmBus Mode C Other</option>
+							<option value=6>wiSUN Mode 1A</option>
+							<option value=7>wiSUN Mode 1B</option>
+							<option value=8>wiSUN Mode 2A</option>
+							<option value=9>wiSUN Mode 2B</option>
+							<option value=10>wiSUN Mode 3</option>
+							<option value=11>wiSUN Mode 4A</option>
+							<option value=12>wiSUN Mode 4B</option>
+							<option value=13>wiSUN Mode 1B shaped</option>
+							<option value=14>wiSUN Mode 2B shaped</option>
+							<option value=15>wiSUN Mode 3 shaped</option>
+							<option value=16>wiSUN Mode 4B shaped</option>
+						</select>
+					</td>
+					<td>
+						<select disabled=true name="mode2" id="mode2" style="width: 100%" onchange="SetMode(1)">
+							<option value=0>wmBus Mode S Meter</option>
+							<option value=1>wmBus Mode T Meter</option>
+							<option value=2>wmBus Mode C Meter</option>
+							<option value=3>wmBus Mode S Other</option>
+							<option value=4>wmBus Mode T Other</option>
+							<option value=5>wmBus Mode C Other</option>
+							<option value=6>wiSUN Mode 1A</option>
+							<option value=7>wiSUN Mode 1B</option>
+							<option value=8>wiSUN Mode 2A</option>
+							<option value=9>wiSUN Mode 2B</option>
+							<option value=10>wiSUN Mode 3</option>
+							<option value=11>wiSUN Mode 4A</option>
+							<option value=12>wiSUN Mode 4B</option>
+							<option value=13>wiSUN Mode 1B shaped</option>
+							<option value=14>wiSUN Mode 2B shaped</option>
+							<option value=15>wiSUN Mode 3 shaped</option>
+							<option value=16>wiSUN Mode 4B shaped</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>TX Frequency</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Tx_Freq_1" size="9" onfocus="this.oldvalue = this.value;" onchange="FrequencyLimiter(this);" value="">
+					</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Tx_Freq_2" size="9" onfocus="this.oldvalue = this.value;" onchange="FrequencyLimiter(this);" value="">
+					</td>
+				</tr>
+				<tr>
+					<td>RX Frequency</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Rx_Freq_1" size="9" onfocus="this.oldvalue = this.value;" onchange="FrequencyLimiter(this);" value="">
+					</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Rx_Freq_2" size="9" onfocus="this.oldvalue = this.value;" onchange="FrequencyLimiter(this);" value="">
+					</td>
+				</tr>
+				<tr>
+					<td>TX Power</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Power_1" size="9" onfocus="this.oldvalue = this.value;" onchange="PowerLimiter(this);" value="">
+					</td>
+					<td>
+						<input disabled=true class="infoField" type="text" id="Power_2" size="9" onfocus="this.oldvalue = this.value;" onchange="PowerLimiter(this);" value="">
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id="sr" class="tabcont">
+			<table class="tmain">
+				<tr>
+					<!-- Headlines -->
+					<th></th>
+					<th>Board 1</th>
+					<th>Board 2</th>
+				</tr>
+				<tr>
+					<!-- Start Receiving -->
+					<td>Receive</td>
+					<td id="receive1_cell"><button id="receive1" disabled=true onclick="Receive(0)" style="width: 100%">Receive</button></td>
+					<td id="receive2_cell"><button id="receive2" disabled=true onclick="Receive(1)" style="width: 100%">Receive</button></td>
+				</tr>
+				<tr>
+					<!-- Display RX Data (And choose representation) -->
+					<td>RX Data</td>
+					<td>
+						<textarea rows=16 cols=48 class="ro" type="text" id="rxdata1" style="resize: vertical;" readonly></textarea>
+						<div class="radio-group" id="rxformat1">
+							<label style="margin-top: 3px;">
+							Output format:
+							</label>
+							<label>
+							<input type="radio" name="rxformat1" value="Hex" checked onchange="UpdateRXData(0)">
+							Hex
+							</label>
+							<label>
+							<input type="radio" name="rxformat1" value="String" onchange="UpdateRXData(0)">
+							String
+							</label>
+						</div>
+					</td>
+					<td>
+						<textarea rows=16 cols=48 class="ro" type="text" id="rxdata2" size="50" style="resize: vertical;" readonly></textarea>
+						<div class="radio-group" id="rxformat2">
+							<label style="margin-top: 3px;">
+							Output format:
+							</label>
+							<label>
+							<input type="radio" name="rxformat2" value="Hex" checked onchange="UpdateRXData(1)">
+							Hex
+							</label>
+							<label>
+							<input type="radio" name="rxformat2" value="String" onchange="UpdateRXData(1)">
+							String
+							</label>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<!-- Display RX Parameters (RSSI and Payload Length) -->
+					<td>RSSI</td>
+					<td style="padding:0;">
+						<table class="tmeta">
+							<tr>
+								<td style="width:10">
+									<input class="ro" class="infoField" type="text" id="rssi1" size="10" readonly />
+								</td>
+								<td style="width:auto;">
+									Payload length
+								</td>
+								<td>
+									<input class="ro" class="infoField" type="text" id="payload1" size="10" readonly />
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td style="padding:0;">
+						<table class="tmeta">
+							<tr>
+								<td style="width:auto;">
+									RSSI
+								</td>
+								<td style="width:10">
+									<input  class="ro" class="infoField" type="text" id="rssi2" size="10" readonly />
+								</td>
+								<td style="width:auto;">
+									Payload length
+								</td>
+								<td>
+									<input class="ro" class="infoField" type="text" id="payload2" size="10" readonly />
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr style="border:none">
+					<td style="border:none" colspan="3"></td>
+				</tr>
+				<tr>
+					<!-- Headlines -->
+					<th></th>
+					<th>Board 1</th>
+					<th>Board 2</th>
+				</tr>
+				<tr>
+					<!-- Set TX Data (And choose representation) -->
+					<td>TX Data</td>
+					<td>
+						<textarea rows=16 cols=48 type="text" id="txdata1" size="50" style="resize: vertical;" onfocus="this.oldvalue = this.value;" onchange="TxDataValidator(0, this);"></textarea>
+						<div class="radio-group" id="txformat1">
+							<label style="margin-top: 3px;">
+							Input format:
+							</label>
+							<label>
+							<input type="radio" name="txformat1" value="Hex" checked onchange="UpdateTXData(0)">
+							Hex
+							</label>
+							<label>
+							<input type="radio" name="txformat1" value="String" onchange="UpdateTXData(0)">
+							String
+							</label>
+						</div>
+					</td>
+					<td>
+						<textarea rows=16 cols=48 type="text" id="txdata2" size="50" style="resize: vertical;" onfocus="this.oldvalue = this.value;" onchange="TxDataValidator(1, this);"></textarea>
+						<div class="radio-group" id="txformat2">
+							<label style="margin-top: 3px;">
+							Input format:
+							</label>
+							<label>
+							<input type="radio" name="txformat2" value="Hex" checked onchange="UpdateTXData(1)">
+							Hex
+							</label>
+							<label>
+							<input type="radio" name="txformat2" value="String" onchange="UpdateTXData(1)">
+							String
+							</label>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<!-- Start transmission -->
+					<td>Send</td>
+					<td><button id="send1" disabled=true onclick="Send(0)" style="width: 100%">Send</button></td>
+					<td><button id="send2" disabled=true onclick="Send(1)" style="width: 100%">Send</button></td>
+				</tr>
+			</table>
+			
+		</div>
+		<div id="rssi_per" class="tabcont">
+			<table class="tmain">
+				<tr>
+					<td>Config</td>
+					<td style="padding:0;">
+						<table class="tmeta">
+							<tr>
+								<td style="width:auto;">
+									Frame count
+								</td>
+								<td style="width:10">
+									<input class="infoField" type="text" id="framecount" size="10" value="30" onfocus="this.oldvalue = this.value;" onchange="FrameCountLimiter(this);"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td style="padding:0;">
+						<table class="tmeta">
+							<tr>
+								<td style="width:auto;">
+									Period (ms)
+								</td>
+								<td>
+									<input class="infoField" type="text" id="period" size="10" value="400" onfocus="this.oldvalue = this.value;" onchange="PeriodLimiter(this);"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr style="border:none">
+					<td style="border:none" colspan="3"></td>
+				</tr>
+				<tr>
+					<!-- Headlines -->
+					<th></th>
+					<th style="width: 250px">Board 1</th>
+					<th style="width: 250px">Board 2</th>
+				</tr>
+				<tr>
+					<!-- Start reception (cyclic) -->
+					<td>Receive cycle</td>
+					<td id="constReceive1_cell"><button id="constReceive1_button" disabled=true onclick="StartRSSIMeasurement(0)" style="width: 100%">Const Reception</button></td>
+					<td id="constReceive2_cell"><button id="constReceive2_button" disabled=true onclick="StartRSSIMeasurement(1)" style="width: 100%">Const Reception</button></td>
+				</tr>
+				<tr>
+					<!-- Start transmission (cyclic) -->
+					<td>Transmit cycle</td>
+					<td id="constTransmit1_cell"><button id="constTransmit1_button" disabled=true onclick="ConstTransmission(0)" style="width: 100%">Const Transmission</button></td>
+					<td id="constTransmit2_cell"><button id="constTransmit2_button" disabled=true onclick="ConstTransmission(1)" style="width: 100%">Const Transmission</button></td>
+				</tr>
+				<tr>
+					<td></td>
+					<td id="abort_rssi_cell"><button id="abortRSSI1_button" disabled=true onclick="Abort(0)"  style="width: 100%">Abort</button></td>
+					<td id="abort_rssi_cell"><button id="abortRSSI2_button" disabled=true onclick="Abort(1)"  style="width: 100%">Abort</button></td>
+				</tr>
+				<tr>
+					<td colspan="3"><canvas id="RSSIChart" style="width:100%;max-width:700px"></canvas></td>
+				</tr>
+				<tr>
+					<td  style="padding:0;" colspan="3">
+						<table class="tmeta">
+							<tr>
+								<td style="width:auto;">
+									Avg. RSSI
+								</td>
+								<td style="width:auto">
+									<input class="ro" class="infoField" type="text" id="AvgRSSIField" size="10" readonly/>
+								</td>
+								<td style="width:auto;">
+									PER
+								</td>
+								<td>
+									<input class="ro" class="infoField" type="text" id="PERField" size="10" readonly/>
+								</td>
+								<td style="width:auto;">
+									No. Frames
+								</td>
+								<td style="width:auto;">
+									<input class="ro" class="infoField" type="text" id="RecFramesField" size="10" readonly/>
+								</td>
+								<td style="width:auto">
+									<button id="ExportCSVButton" onclick="ExportCSV()"  style="width: 100%">Export</button>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id="sniffer" class="tabcont">
+			<div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+				<div class="modal-dialog">
+				  <div class="modal-content">
+					<div class="modal-header">
+					  <h5 class="modal-title">Details</h5>
+					  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+					<div class="modal-body" id="modalContent">
+					  <!-- Inhalt wird per JS eingefügt -->
+					</div>
+				  </div>
+				</div>
+			</div>
+			<table class="tmain">
+				<tr>
+					<!-- Headlines -->
+					<th>Board 1</th>
+					<th>Board 2</th>
+				</tr>
+				<tr>
+					<td id="startSniffing1_cell"><button id="startSniffing1_button" disabled=true onclick="StartSniffing(0)" style="width: 100%">Start Sniffing</button></td>
+					<td id="startSniffing2_cell"><button id="startSniffing2_button" disabled=true onclick="StartSniffing(1)" style="width: 100%">Start Sniffing</button></td>
+				</tr>
+				<tr>
+					<td><button id="abortSniffing_1" onclick="Abort(0)" disabled=true  style="width: 100%">Abort</button></td>
+					<td><button id="abortSniffing_2" onclick="Abort(1)" disabled=true  style="width: 100%">Abort</button></td>
+				</tr>
+				<tr style="border:none">
+					<td style="border:none" colspan="3"></td>
+				</tr>
+				<tr><td style="margin:0;padding:0;" colspan="2">
+					<table id="sniffer_data" class="tmeta compact cell-border " width="100%" style="margin:0;padding:0;"></table>
+				</td></tr>
+				<tr>
+					<td><button id="clearSniffer" onclick="ClearSniffer()"  style="width: 100%">Clear</button></td>
+					<td><button id="exportSniffer" onclick="ExportSniffer()" disabled=true style="width: 100%">Export</button></td>
+				</tr>
+			</table>
+		</div>
+		</div>
+		<div id="debug" class="tabcont">
+			<table class="tmain">
+				<tr>
+					<!-- Headlines -->
+					<th></th>
+					<th style="width: 250px">Board 1</th>
+					<th style="width: 250px">Board 2</th>
+				</tr>
+				<tr>
+					<td>Continuous wave</td>
+					<td id="cw1_cell" style="width:auto;"><button id="EN_CW_1" onclick="Cw(0)" disabled=true  style="width: 100%">Enable</button></td>
+					<td id="cw2_cell" style="width:auto;"><button id="EN_CW_2" onclick="Cw(1)" disabled=true  style="width: 100%">Enable</button></td>
+				</tr>
+				<tr>
+					<td>Continuous PN9 frame TX</td>
+					<td id="contprndtx1_cell"><button id="EN_PRand_TX_1" onclick="ContPRndTx(0)" disabled=true  style="width: 100%">Enable</button></td>
+					<td id="contprndtx2_cell"><button id="EN_PRand_TX_2" onclick="ContPRndTx(1)" disabled=true  style="width: 100%">Enable</button></td>
+				</tr>
+				<tr>
+					<td>Continuous PN9 modulated wave</td>
+					<td id="contprndwave1_cell"><button id="EN_PRand_Wave_1" onclick="ContPRndWave(0)" disabled=true  style="width: 100%">Enable</button></td>
+					<td id="contprndwave2_cell"><button id="EN_PRand_Wave_2" onclick="ContPRndWave(1)" disabled=true  style="width: 100%">Enable</button></td>
+				</tr>
+				<tr>
+					<td></td>
+					<td><button id="abort_dbg_1" onclick="Abort(0)" disabled=true  style="width: 100%">Abort</button></td>
+					<td><button id="abort_dbg_2" onclick="Abort(1)" disabled=true  style="width: 100%">Abort</button></td>
+				</tr>
+			</table>
+		</div>
+	</body>
+</html>

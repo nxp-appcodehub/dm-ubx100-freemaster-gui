@@ -1,0 +1,41 @@
+----------------------------------------------------------------------------------------------------
+Name: ubx100_freemaster_evaluation_gui_app_v2.0.0
+Build version: 2.0.0
+Description: Software solution for evaluation of the OM-UBX100-001 radio board. Contains and 
+             MCUXpresso project with a sample application for the FRDM-MCXN947 development board. 
+             Contains the binary of the application in .hex format for easy deployment.
+	     Contains a FreeMASTER Lite-based HTML GUI for interfacing of a host computer with the 
+	     FRDM-MCXN947 board.
+----------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+- Updates
+----------------------------------------------------------------------------------------------------
+* Package renamed to "ubx100_freemaster_evaluation_gui_app"
+* MCUXpresso projects renamed to "frdmmcxn947_ubx100_freemaster_evaluation_gui_app"
+* Project updated to support UBX100 SDK v5.3.0
+* Project updated to support FRDM-MCXN947 SDK v25.09
+* General code clean-up
+
+----------------------------------------------------------------------------------------------------
+- New Features
+----------------------------------------------------------------------------------------------------
+* Add "wM-Bus Sniffer" functionality to GUI
+
+----------------------------------------------------------------------------------------------------
+- Bug Fixes
+----------------------------------------------------------------------------------------------------
+* General fixes for UBX100 notification handling
+
+----------------------------------------------------------------------------------------------------
+- Compatibility
+----------------------------------------------------------------------------------------------------
+* The host controller (MCXN947) must use the Host Radio Modem Library v5.3.0 (From UBX100 SDK v5.3.0)
+* The ROM code of UBX100 must contain a flashloader implementation
+* The FRDM-MCXN947 SDK used is v25.09.00
+* Application runs on FRDM-MCXN947 development board
+* Target DUT must be an OM-UBX100-001 board (Rev B is default)
+
+----------------------------------------------------------------------------------------------------
+Known Issues
+----------------------------------------------------------------------------------------------------

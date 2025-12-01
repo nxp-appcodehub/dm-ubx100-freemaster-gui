@@ -1,0 +1,34 @@
+NXP Software Content Register
+
+Name:             dm-ubx100-freemaster-gui
+Version:          2.0.0
+Outgoing License: LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
+License File:     LICENSE.txt
+Type of Content:  Source code, binaries, GUI source files, batch file, python script
+Description:      Demo application for evaluation of the OM-UBX100-001. Includes an MCUXpresso project for the FRDM-MCXN947,
+                  a FreeMASTER lite HTML-based GUI, a batch file to launch the GUI, a python script to convert UBX100 binaries 
+                  to a C array header file, and the UBX100 Radio Modem firmware v5.3.0 binary for reference.
+Release location: https://github.com/NXP-APPCODEHUB/dm-ubx100-freemaster-gui
+Origin:           NXP (proprietary)
+                  NXP (BSD-3-clause)
+                  ARM CMSIS v6.1.0(Apache-2.0) - https://github.com/ARM-software/CMSIS_6/releases/tag/v6.1.0
+
+--------------------------------------------
+
+Package:          FreeMASTER Evaluation GUI tool
+Version:          5.3.0
+Outgoing License: LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
+License File:     LICENSE.txt
+Description:      FreeMASTER Lite-based HTML GUI for the evaluation of the OM-UBX100-001 radio board. Used together with the 
+                  frdmmcxn947_ubx100_fremaster_evaluation_gui_app_mcuxpresso_project. Includes the source code of the GUI and
+                  batch file for launch.
+Origin:           NXP (proprietary)
+                  Bootstrap v5.3.7 - The Bootstrap Authors (MIT) - https://getbootstrap.com/
+                  ChartJS v4.4.6 - Chart.js Contributors (MIT) - https://www.chartjs.org
+                  ChartJS Plugin zoom v2.1.0 - Chart.js Contributors (MIT) - https://www.chartjs.org/chartjs-plugin-zoom/2.1.0/
+                  DataTables v2.3.3 - SpryMedia Ltd. (MIT) - https://cdn.datatables.net/2.3.3/
+                  HammerJS v2.0.7 - HammerJS - Jorik Tangelder (MIT) - http://hammerjs.github.io/
+                  JQuery v1.11.1 - jQuery Foundation (MIT) - https://jquery.com/
+                  waitMe v1.19 - vadimsva (MIT) - https://github.com/vadimsva/waitMe
+
+--------------------------------------------
